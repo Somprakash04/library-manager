@@ -1,0 +1,90 @@
+# --------------------------------------------------
+# Root .gitignore for Smart Library Manager Monorepo
+# Dart (Serverpod) + Flutter Full-Stack Application
+# --------------------------------------------------
+
+# ----------------- Dart & Pub -----------------
+.dart_tool/
+.packages
+pubspec_overrides.yaml
+build/
+doc/api/
+
+# ----------------- Serverpod & Backend Secrets -----------------
+**/config/passwords.yaml
+**/config/passwords_local.yaml
+**/config/firebase_service_account_key*.json
+**/config/service_account*.json
+**/config/google_client_secret*.json
+**/library_manager_server/web/app/
+*.log
+serverpod.log
+
+# ----------------- Environment & Secrets -----------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.cert
+*.crt
+
+# ----------------- Flutter General -----------------
+.flutter-plugins
+.flutter-plugins-dependencies
+library_manager_flutter/.dart_tool/
+library_manager_flutter/build/
+
+# ----------------- Android -----------------
+**/android/.gradle/
+**/android/local.properties
+**/android/app/build/
+**/android/key.properties
+*.jks
+*.keystore
+
+# ----------------- iOS / macOS -----------------
+**/ios/.symlinks/
+**/ios/Pods/
+**/ios/Podfile.lock
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/macos/Pods/
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+
+# ----------------- Windows Desktop -----------------
+**/windows/flutter/ephemeral/
+**/windows/build/
+
+# ----------------- IDEs & Editors -----------------
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*~
+
+# ----------------- OS Generated -----------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# ----------------- Database & Backups -----------------
+*.sql.gz
+*.dump
+*.backup
+pgdata/

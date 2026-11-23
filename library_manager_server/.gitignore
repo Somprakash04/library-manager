@@ -1,0 +1,27 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+
+# Conventional directory for build outputs
+build/
+
+# Ignore the flutter web app directory
+web/app
+
+# Directory created by dartdoc
+doc/api/
+
+# Passwords file & local overrides
+config/passwords.yaml
+config/passwords_local.yaml
+
+# Secrets & Service Account keys
+config/firebase_service_account_key*.json
+config/service_account*.json
+config/google_client_secret*.json
+
+# Logs & Environment
+*.log
+.env
+.env.*
+!.env.example

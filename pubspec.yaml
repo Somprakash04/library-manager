@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.8.0'
+
+workspace:
+  - library_manager_client
+  - library_manager_server
+  - library_manager_flutter
+

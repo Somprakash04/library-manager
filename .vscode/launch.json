@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "library_manager_flutter",
+            "cwd": "${workspaceFolder}/library_manager_flutter",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "library_manager_server",
+            "cwd": "${workspaceFolder}/library_manager_server",
+            "request": "launch",
+            "type": "dart",
+            "preLaunchTask": "docker_compose_up",
+            "program": "bin/main.dart",
+            "env": {
+                "SERVERPOD_PASSWORD_database": "_rLI7YFX5Y82zLM2HxQTpqsT7qr9Y5nC"
+            },
+            "args": [
+                "--apply-migrations"
+            ]
+        }
+    ],
+    "compounds": [
+        {
+            "name": "library_manager (full stack)",
+            "configurations": [
+                "library_manager_server",
+                "library_manager_flutter"
+            ],
+            "presentation": {
+                "order": 1
+            }
+        }
+    ]
+}
