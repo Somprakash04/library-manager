@@ -1,0 +1,6 @@
+enum: NotificationChannel
+values:
+  - inApp
+  - push
+  - sms
+  - email

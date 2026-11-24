@@ -1,0 +1,31 @@
+class: Student
+table: students
+fields:
+  id: UuidValue, defaultModel=random
+  libraryId: UuidValue
+  branch: Library?, relation(field=libraryId)
+  fullName: String
+  email: String
+  phone: String
+  alternatePhone: String?
+  idProofType: IdProofType
+  idProofNumber: String
+  idProofDocumentUrl: String?
+  avatarUrl: String?
+  permanentAddress: String?
+  emergencyContactName: String?
+  emergencyContactPhone: String?
+  status: StudentStatus
+  registeredAt: DateTime
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime?
+indexes:
+  uq_student_email_library:
+    fields: libraryId, email
+    unique: true
+  uq_student_phone_library:
+    fields: libraryId, phone
+    unique: true
+  idx_student_status:
+    fields: status

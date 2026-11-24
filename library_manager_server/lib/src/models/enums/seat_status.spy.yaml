@@ -1,0 +1,6 @@
+enum: SeatStatus
+values:
+  - vacant
+  - occupied
+  - reserved
+  - maintenance

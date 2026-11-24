@@ -1,0 +1,22 @@
+class: FeePlan
+table: fee_plans
+fields:
+  id: UuidValue, defaultModel=random
+  libraryId: UuidValue
+  branch: Library?, relation(field=libraryId)
+  name: String
+  durationUnit: FeeDurationUnit
+  durationValue: int
+  baseAmount: double
+  taxRatePercent: double, default=0.0
+  lateFeePerDay: double, default=0.0
+  gracePeriodDays: int, default=3
+  includesLocker: bool, default=false
+  shiftTiming: ShiftTiming
+  isActive: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime?
+indexes:
+  idx_fee_plan_library:
+    fields: libraryId

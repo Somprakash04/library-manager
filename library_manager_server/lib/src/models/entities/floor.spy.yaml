@@ -1,0 +1,16 @@
+class: Floor
+table: floors
+fields:
+  id: UuidValue, defaultModel=random
+  libraryId: UuidValue
+  branch: Library?, relation(field=libraryId)
+  name: String
+  floorNumber: int
+  description: String?
+  isActive: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  uq_library_floor_number:
+    fields: libraryId, floorNumber
+    unique: true

@@ -1,0 +1,22 @@
+class: SeatReservation
+table: seat_reservations
+fields:
+  id: UuidValue, defaultModel=random
+  seatId: UuidValue
+  seat: Seat?, relation(field=seatId)
+  studentId: UuidValue
+  student: Student?, relation(field=studentId)
+  reservedFrom: DateTime
+  reservedUntil: DateTime
+  expiresAt: DateTime
+  reservationTokenFee: double, default=0.0
+  status: ReservationStatus
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  idx_reservation_seat:
+    fields: seatId, status
+  idx_reservation_student:
+    fields: studentId
+  idx_reservation_expires:
+    fields: expiresAt

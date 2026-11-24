@@ -1,0 +1,6 @@
+enum: SeatType
+values:
+  - standard
+  - premiumErgonomic
+  - recliner
+  - privateCubicle

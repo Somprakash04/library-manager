@@ -1,0 +1,6 @@
+enum: MembershipStatus
+values:
+  - active
+  - expired
+  - cancelled
+  - pendingPayment

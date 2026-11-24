@@ -1,0 +1,22 @@
+class: Seat
+table: seats
+fields:
+  id: UuidValue, defaultModel=random
+  sectionId: UuidValue
+  section: Section?, relation(field=sectionId)
+  seatNumber: String
+  rowIndex: int
+  colIndex: int
+  seatType: SeatType
+  status: SeatStatus
+  hasPowerSocket: bool, default=true
+  hasLocker: bool, default=false
+  isActive: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  uq_section_seat_number:
+    fields: sectionId, seatNumber
+    unique: true
+  idx_seat_status:
+    fields: status

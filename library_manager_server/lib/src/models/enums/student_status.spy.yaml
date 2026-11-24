@@ -1,0 +1,6 @@
+enum: StudentStatus
+values:
+  - active
+  - suspended
+  - expired
+  - left

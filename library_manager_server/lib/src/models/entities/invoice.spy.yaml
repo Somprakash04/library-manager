@@ -1,0 +1,30 @@
+class: Invoice
+table: invoices
+fields:
+  id: UuidValue, defaultModel=random
+  studentMembershipId: UuidValue
+  studentMembership: StudentMembership?, relation(field=studentMembershipId)
+  invoiceNumber: String
+  billingPeriodStart: DateTime
+  billingPeriodEnd: DateTime
+  issueDate: DateTime
+  dueDate: DateTime
+  subtotal: double
+  discountAmount: double, default=0.0
+  lateFeeAmount: double, default=0.0
+  taxAmount: double, default=0.0
+  totalAmount: double
+  paidAmount: double, default=0.0
+  balanceAmount: double
+  status: InvoiceStatus
+  pdfUrl: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  uq_invoice_number:
+    fields: invoiceNumber
+    unique: true
+  idx_invoice_membership:
+    fields: studentMembershipId
+  idx_invoice_status_due:
+    fields: status, dueDate

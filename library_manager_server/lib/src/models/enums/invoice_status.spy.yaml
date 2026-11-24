@@ -1,0 +1,7 @@
+enum: InvoiceStatus
+values:
+  - pending
+  - partiallyPaid
+  - paid
+  - overdue
+  - cancelled

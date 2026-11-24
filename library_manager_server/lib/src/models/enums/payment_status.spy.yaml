@@ -1,0 +1,6 @@
+enum: PaymentStatus
+values:
+  - success
+  - failed
+  - pending
+  - refunded

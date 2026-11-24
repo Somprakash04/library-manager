@@ -1,0 +1,7 @@
+enum: PaymentMethod
+values:
+  - cash
+  - upi
+  - razorpay
+  - bankTransfer
+  - card

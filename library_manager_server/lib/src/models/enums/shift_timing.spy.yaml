@@ -1,0 +1,6 @@
+enum: ShiftTiming
+values:
+  - fullDay
+  - morning
+  - evening
+  - night

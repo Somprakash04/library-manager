@@ -1,0 +1,7 @@
+enum: FeeDurationUnit
+values:
+  - day
+  - month
+  - quarter
+  - halfYear
+  - year

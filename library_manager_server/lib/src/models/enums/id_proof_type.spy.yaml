@@ -1,0 +1,7 @@
+enum: IdProofType
+values:
+  - aadhaar
+  - pan
+  - passport
+  - drivingLicense
+  - studentId

@@ -1,0 +1,27 @@
+class: Payment
+table: payments
+fields:
+  id: UuidValue, defaultModel=random
+  invoiceId: UuidValue
+  invoice: Invoice?, relation(field=invoiceId)
+  receiptNumber: String
+  amount: double
+  paymentMethod: PaymentMethod
+  transactionReferenceId: String?
+  razorpayOrderId: String?
+  razorpayPaymentId: String?
+  razorpaySignature: String?
+  status: PaymentStatus
+  paymentDate: DateTime
+  notes: String?
+  collectedByManagerId: UuidValue?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  uq_receipt_number:
+    fields: receiptNumber
+    unique: true
+  idx_payment_invoice:
+    fields: invoiceId
+  idx_payment_razorpay_order:
+    fields: razorpayOrderId

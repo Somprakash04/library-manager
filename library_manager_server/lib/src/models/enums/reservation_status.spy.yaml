@@ -1,0 +1,7 @@
+enum: ReservationStatus
+values:
+  - pending
+  - confirmed
+  - convertedToAssignment
+  - expired
+  - cancelled

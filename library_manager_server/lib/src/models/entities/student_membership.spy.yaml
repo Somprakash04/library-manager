@@ -1,0 +1,25 @@
+class: StudentMembership
+table: student_memberships
+fields:
+  id: UuidValue, defaultModel=random
+  studentId: UuidValue
+  student: Student?, relation(field=studentId)
+  feePlanId: UuidValue
+  feePlan: FeePlan?, relation(field=feePlanId)
+  startDate: DateTime
+  endDate: DateTime
+  nextBillingDate: DateTime
+  agreedAmount: double
+  discountAmount: double, default=0.0
+  discountReason: String?
+  status: MembershipStatus
+  autoRenew: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  idx_membership_student:
+    fields: studentId
+  idx_membership_status:
+    fields: status
+  idx_membership_next_billing:
+    fields: nextBillingDate

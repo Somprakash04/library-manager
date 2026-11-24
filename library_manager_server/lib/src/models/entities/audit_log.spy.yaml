@@ -1,0 +1,20 @@
+class: AuditLog
+table: audit_logs
+fields:
+  id: UuidValue, defaultModel=random
+  libraryId: UuidValue
+  branch: Library?, relation(field=libraryId)
+  actorId: UuidValue
+  action: String
+  entityName: String
+  entityId: UuidValue?
+  oldValuesJson: String?
+  newValuesJson: String?
+  ipAddress: String?
+  userAgent: String?
+  createdAt: DateTime
+indexes:
+  idx_audit_library_entity:
+    fields: libraryId, entityName
+  idx_audit_created:
+    fields: createdAt

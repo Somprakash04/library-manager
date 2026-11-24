@@ -1,0 +1,21 @@
+class: Notification
+table: notifications
+fields:
+  id: UuidValue, defaultModel=random
+  libraryId: UuidValue
+  branch: Library?, relation(field=libraryId)
+  studentId: UuidValue?
+  student: Student?, relation(field=studentId)
+  title: String
+  message: String
+  notificationType: NotificationType
+  channel: NotificationChannel
+  isRead: bool, default=false
+  sentAt: DateTime?
+  readAt: DateTime?
+  createdAt: DateTime
+indexes:
+  idx_notification_student:
+    fields: studentId, isRead
+  idx_notification_library:
+    fields: libraryId

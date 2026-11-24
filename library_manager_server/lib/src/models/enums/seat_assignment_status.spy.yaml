@@ -1,0 +1,5 @@
+enum: SeatAssignmentStatus
+values:
+  - active
+  - ended
+  - transferred

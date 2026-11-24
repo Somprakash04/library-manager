@@ -1,0 +1,7 @@
+enum: NotificationType
+values:
+  - feeDue
+  - invoiceGenerated
+  - seatAssigned
+  - paymentReceipt
+  - systemAlert

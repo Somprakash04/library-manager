@@ -1,0 +1,25 @@
+class: ManagerProfile
+table: manager_profiles
+fields:
+  id: UuidValue, defaultModel=random
+  libraryId: UuidValue
+  branch: Library?, relation(field=libraryId)
+  userId: UuidValue
+  fullName: String
+  email: String
+  phone: String
+  role: ManagerRole
+  isActive: bool, default=true
+  lastLoginAt: DateTime?
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime?
+indexes:
+  uq_manager_email:
+    fields: email
+    unique: true
+  uq_manager_user_id:
+    fields: userId
+    unique: true
+  idx_manager_library:
+    fields: libraryId

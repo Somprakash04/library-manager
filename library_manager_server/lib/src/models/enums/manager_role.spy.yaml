@@ -1,0 +1,5 @@
+enum: ManagerRole
+values:
+  - superAdmin
+  - libraryManager
+  - staff

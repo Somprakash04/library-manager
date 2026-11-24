@@ -1,0 +1,22 @@
+class: Library
+table: libraries
+fields:
+  id: UuidValue, defaultModel=random
+  name: String
+  slug: String
+  email: String
+  phone: String
+  address: String
+  city: String
+  state: String
+  pincode: String
+  operatingHours: String?
+  settingsJson: String?
+  isActive: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+  deletedAt: DateTime?
+indexes:
+  uq_library_slug:
+    fields: slug
+    unique: true

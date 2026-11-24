@@ -1,0 +1,16 @@
+class: Section
+table: sections
+fields:
+  id: UuidValue, defaultModel=random
+  floorId: UuidValue
+  floor: Floor?, relation(field=floorId)
+  name: String
+  sectionType: String
+  gridRows: int
+  gridColumns: int
+  isActive: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  idx_section_floor:
+    fields: floorId

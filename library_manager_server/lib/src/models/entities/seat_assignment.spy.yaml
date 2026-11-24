@@ -1,0 +1,20 @@
+class: SeatAssignment
+table: seat_assignments
+fields:
+  id: UuidValue, defaultModel=random
+  seatId: UuidValue
+  seat: Seat?, relation(field=seatId)
+  studentMembershipId: UuidValue
+  studentMembership: StudentMembership?, relation(field=studentMembershipId)
+  assignedFrom: DateTime
+  assignedUntil: DateTime?
+  shiftTiming: ShiftTiming
+  status: SeatAssignmentStatus
+  notes: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  idx_assignment_seat_status:
+    fields: seatId, status, shiftTiming
+  idx_assignment_membership:
+    fields: studentMembershipId
