@@ -1,0 +1,8 @@
+class: AuthResponse
+fields:
+  accessToken: String
+  refreshToken: String
+  tokenType: String
+  expiresInSeconds: int
+  manager: ManagerProfile
+  branch: Library

@@ -17,36 +17,50 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _i3;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
-import 'entities/audit_log.dart' as _i5;
-import 'entities/fee_plan.dart' as _i6;
-import 'entities/floor.dart' as _i7;
-import 'entities/invoice.dart' as _i8;
-import 'entities/library.dart' as _i9;
-import 'entities/manager_profile.dart' as _i10;
-import 'entities/notification.dart' as _i11;
-import 'entities/payment.dart' as _i12;
-import 'entities/seat.dart' as _i13;
-import 'entities/seat_assignment.dart' as _i14;
-import 'entities/seat_reservation.dart' as _i15;
-import 'entities/section.dart' as _i16;
-import 'entities/student.dart' as _i17;
-import 'entities/student_membership.dart' as _i18;
-import 'enums/fee_duration_unit.dart' as _i19;
-import 'enums/id_proof_type.dart' as _i20;
-import 'enums/invoice_status.dart' as _i21;
-import 'enums/manager_role.dart' as _i22;
-import 'enums/membership_status.dart' as _i23;
-import 'enums/notification_channel.dart' as _i24;
-import 'enums/notification_type.dart' as _i25;
-import 'enums/payment_method.dart' as _i26;
-import 'enums/payment_status.dart' as _i27;
-import 'enums/reservation_status.dart' as _i28;
-import 'enums/seat_assignment_status.dart' as _i29;
-import 'enums/seat_status.dart' as _i30;
-import 'enums/seat_type.dart' as _i31;
-import 'enums/shift_timing.dart' as _i32;
-import 'enums/student_status.dart' as _i33;
-import 'greetings/greeting.dart' as _i34;
+import 'dtos/auth/api_response.dart' as _i5;
+import 'dtos/auth/auth_response.dart' as _i6;
+import 'dtos/auth/forgot_password_request.dart' as _i7;
+import 'dtos/auth/login_request.dart' as _i8;
+import 'dtos/auth/refresh_token_request.dart' as _i9;
+import 'dtos/auth/register_request.dart' as _i10;
+import 'dtos/auth/reset_password_request.dart' as _i11;
+import 'entities/audit_log.dart' as _i12;
+import 'entities/fee_plan.dart' as _i13;
+import 'entities/floor.dart' as _i14;
+import 'entities/invoice.dart' as _i15;
+import 'entities/library.dart' as _i16;
+import 'entities/manager_profile.dart' as _i17;
+import 'entities/notification.dart' as _i18;
+import 'entities/payment.dart' as _i19;
+import 'entities/seat.dart' as _i20;
+import 'entities/seat_assignment.dart' as _i21;
+import 'entities/seat_reservation.dart' as _i22;
+import 'entities/section.dart' as _i23;
+import 'entities/student.dart' as _i24;
+import 'entities/student_membership.dart' as _i25;
+import 'enums/fee_duration_unit.dart' as _i26;
+import 'enums/id_proof_type.dart' as _i27;
+import 'enums/invoice_status.dart' as _i28;
+import 'enums/manager_role.dart' as _i29;
+import 'enums/membership_status.dart' as _i30;
+import 'enums/notification_channel.dart' as _i31;
+import 'enums/notification_type.dart' as _i32;
+import 'enums/payment_method.dart' as _i33;
+import 'enums/payment_status.dart' as _i34;
+import 'enums/reservation_status.dart' as _i35;
+import 'enums/seat_assignment_status.dart' as _i36;
+import 'enums/seat_status.dart' as _i37;
+import 'enums/seat_type.dart' as _i38;
+import 'enums/shift_timing.dart' as _i39;
+import 'enums/student_status.dart' as _i40;
+import 'greetings/greeting.dart' as _i41;
+export 'dtos/auth/api_response.dart';
+export 'dtos/auth/auth_response.dart';
+export 'dtos/auth/forgot_password_request.dart';
+export 'dtos/auth/login_request.dart';
+export 'dtos/auth/refresh_token_request.dart';
+export 'dtos/auth/register_request.dart';
+export 'dtos/auth/reset_password_request.dart';
 export 'entities/audit_log.dart';
 export 'entities/fee_plan.dart';
 export 'entities/floor.dart';
@@ -2177,187 +2191,232 @@ class Protocol extends _i1.SerializationManagerServer {
       }
     }
 
-    if (t == _i5.AuditLog) {
-      return _i5.AuditLog.fromJson(data) as T;
+    if (t == _i5.ApiResponse) {
+      return _i5.ApiResponse.fromJson(data) as T;
     }
-    if (t == _i6.FeePlan) {
-      return _i6.FeePlan.fromJson(data) as T;
+    if (t == _i6.AuthResponse) {
+      return _i6.AuthResponse.fromJson(data) as T;
     }
-    if (t == _i7.Floor) {
-      return _i7.Floor.fromJson(data) as T;
+    if (t == _i7.ForgotPasswordRequest) {
+      return _i7.ForgotPasswordRequest.fromJson(data) as T;
     }
-    if (t == _i8.Invoice) {
-      return _i8.Invoice.fromJson(data) as T;
+    if (t == _i8.LoginRequest) {
+      return _i8.LoginRequest.fromJson(data) as T;
     }
-    if (t == _i9.Library) {
-      return _i9.Library.fromJson(data) as T;
+    if (t == _i9.RefreshTokenRequest) {
+      return _i9.RefreshTokenRequest.fromJson(data) as T;
     }
-    if (t == _i10.ManagerProfile) {
-      return _i10.ManagerProfile.fromJson(data) as T;
+    if (t == _i10.RegisterRequest) {
+      return _i10.RegisterRequest.fromJson(data) as T;
     }
-    if (t == _i11.Notification) {
-      return _i11.Notification.fromJson(data) as T;
+    if (t == _i11.ResetPasswordRequest) {
+      return _i11.ResetPasswordRequest.fromJson(data) as T;
     }
-    if (t == _i12.Payment) {
-      return _i12.Payment.fromJson(data) as T;
+    if (t == _i12.AuditLog) {
+      return _i12.AuditLog.fromJson(data) as T;
     }
-    if (t == _i13.Seat) {
-      return _i13.Seat.fromJson(data) as T;
+    if (t == _i13.FeePlan) {
+      return _i13.FeePlan.fromJson(data) as T;
     }
-    if (t == _i14.SeatAssignment) {
-      return _i14.SeatAssignment.fromJson(data) as T;
+    if (t == _i14.Floor) {
+      return _i14.Floor.fromJson(data) as T;
     }
-    if (t == _i15.SeatReservation) {
-      return _i15.SeatReservation.fromJson(data) as T;
+    if (t == _i15.Invoice) {
+      return _i15.Invoice.fromJson(data) as T;
     }
-    if (t == _i16.Section) {
-      return _i16.Section.fromJson(data) as T;
+    if (t == _i16.Library) {
+      return _i16.Library.fromJson(data) as T;
     }
-    if (t == _i17.Student) {
-      return _i17.Student.fromJson(data) as T;
+    if (t == _i17.ManagerProfile) {
+      return _i17.ManagerProfile.fromJson(data) as T;
     }
-    if (t == _i18.StudentMembership) {
-      return _i18.StudentMembership.fromJson(data) as T;
+    if (t == _i18.Notification) {
+      return _i18.Notification.fromJson(data) as T;
     }
-    if (t == _i19.FeeDurationUnit) {
-      return _i19.FeeDurationUnit.fromJson(data) as T;
+    if (t == _i19.Payment) {
+      return _i19.Payment.fromJson(data) as T;
     }
-    if (t == _i20.IdProofType) {
-      return _i20.IdProofType.fromJson(data) as T;
+    if (t == _i20.Seat) {
+      return _i20.Seat.fromJson(data) as T;
     }
-    if (t == _i21.InvoiceStatus) {
-      return _i21.InvoiceStatus.fromJson(data) as T;
+    if (t == _i21.SeatAssignment) {
+      return _i21.SeatAssignment.fromJson(data) as T;
     }
-    if (t == _i22.ManagerRole) {
-      return _i22.ManagerRole.fromJson(data) as T;
+    if (t == _i22.SeatReservation) {
+      return _i22.SeatReservation.fromJson(data) as T;
     }
-    if (t == _i23.MembershipStatus) {
-      return _i23.MembershipStatus.fromJson(data) as T;
+    if (t == _i23.Section) {
+      return _i23.Section.fromJson(data) as T;
     }
-    if (t == _i24.NotificationChannel) {
-      return _i24.NotificationChannel.fromJson(data) as T;
+    if (t == _i24.Student) {
+      return _i24.Student.fromJson(data) as T;
     }
-    if (t == _i25.NotificationType) {
-      return _i25.NotificationType.fromJson(data) as T;
+    if (t == _i25.StudentMembership) {
+      return _i25.StudentMembership.fromJson(data) as T;
     }
-    if (t == _i26.PaymentMethod) {
-      return _i26.PaymentMethod.fromJson(data) as T;
+    if (t == _i26.FeeDurationUnit) {
+      return _i26.FeeDurationUnit.fromJson(data) as T;
     }
-    if (t == _i27.PaymentStatus) {
-      return _i27.PaymentStatus.fromJson(data) as T;
+    if (t == _i27.IdProofType) {
+      return _i27.IdProofType.fromJson(data) as T;
     }
-    if (t == _i28.ReservationStatus) {
-      return _i28.ReservationStatus.fromJson(data) as T;
+    if (t == _i28.InvoiceStatus) {
+      return _i28.InvoiceStatus.fromJson(data) as T;
     }
-    if (t == _i29.SeatAssignmentStatus) {
-      return _i29.SeatAssignmentStatus.fromJson(data) as T;
+    if (t == _i29.ManagerRole) {
+      return _i29.ManagerRole.fromJson(data) as T;
     }
-    if (t == _i30.SeatStatus) {
-      return _i30.SeatStatus.fromJson(data) as T;
+    if (t == _i30.MembershipStatus) {
+      return _i30.MembershipStatus.fromJson(data) as T;
     }
-    if (t == _i31.SeatType) {
-      return _i31.SeatType.fromJson(data) as T;
+    if (t == _i31.NotificationChannel) {
+      return _i31.NotificationChannel.fromJson(data) as T;
     }
-    if (t == _i32.ShiftTiming) {
-      return _i32.ShiftTiming.fromJson(data) as T;
+    if (t == _i32.NotificationType) {
+      return _i32.NotificationType.fromJson(data) as T;
     }
-    if (t == _i33.StudentStatus) {
-      return _i33.StudentStatus.fromJson(data) as T;
+    if (t == _i33.PaymentMethod) {
+      return _i33.PaymentMethod.fromJson(data) as T;
     }
-    if (t == _i34.Greeting) {
-      return _i34.Greeting.fromJson(data) as T;
+    if (t == _i34.PaymentStatus) {
+      return _i34.PaymentStatus.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i5.AuditLog?>()) {
-      return (data != null ? _i5.AuditLog.fromJson(data) : null) as T;
+    if (t == _i35.ReservationStatus) {
+      return _i35.ReservationStatus.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i6.FeePlan?>()) {
-      return (data != null ? _i6.FeePlan.fromJson(data) : null) as T;
+    if (t == _i36.SeatAssignmentStatus) {
+      return _i36.SeatAssignmentStatus.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i7.Floor?>()) {
-      return (data != null ? _i7.Floor.fromJson(data) : null) as T;
+    if (t == _i37.SeatStatus) {
+      return _i37.SeatStatus.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i8.Invoice?>()) {
-      return (data != null ? _i8.Invoice.fromJson(data) : null) as T;
+    if (t == _i38.SeatType) {
+      return _i38.SeatType.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i9.Library?>()) {
-      return (data != null ? _i9.Library.fromJson(data) : null) as T;
+    if (t == _i39.ShiftTiming) {
+      return _i39.ShiftTiming.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i10.ManagerProfile?>()) {
-      return (data != null ? _i10.ManagerProfile.fromJson(data) : null) as T;
+    if (t == _i40.StudentStatus) {
+      return _i40.StudentStatus.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i11.Notification?>()) {
-      return (data != null ? _i11.Notification.fromJson(data) : null) as T;
+    if (t == _i41.Greeting) {
+      return _i41.Greeting.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i12.Payment?>()) {
-      return (data != null ? _i12.Payment.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i5.ApiResponse?>()) {
+      return (data != null ? _i5.ApiResponse.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i13.Seat?>()) {
-      return (data != null ? _i13.Seat.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i6.AuthResponse?>()) {
+      return (data != null ? _i6.AuthResponse.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i14.SeatAssignment?>()) {
-      return (data != null ? _i14.SeatAssignment.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i15.SeatReservation?>()) {
-      return (data != null ? _i15.SeatReservation.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i16.Section?>()) {
-      return (data != null ? _i16.Section.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i17.Student?>()) {
-      return (data != null ? _i17.Student.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i18.StudentMembership?>()) {
-      return (data != null ? _i18.StudentMembership.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i19.FeeDurationUnit?>()) {
-      return (data != null ? _i19.FeeDurationUnit.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i20.IdProofType?>()) {
-      return (data != null ? _i20.IdProofType.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i21.InvoiceStatus?>()) {
-      return (data != null ? _i21.InvoiceStatus.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i22.ManagerRole?>()) {
-      return (data != null ? _i22.ManagerRole.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i23.MembershipStatus?>()) {
-      return (data != null ? _i23.MembershipStatus.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i24.NotificationChannel?>()) {
-      return (data != null ? _i24.NotificationChannel.fromJson(data) : null)
+    if (t == _i1.getType<_i7.ForgotPasswordRequest?>()) {
+      return (data != null ? _i7.ForgotPasswordRequest.fromJson(data) : null)
           as T;
     }
-    if (t == _i1.getType<_i25.NotificationType?>()) {
-      return (data != null ? _i25.NotificationType.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i8.LoginRequest?>()) {
+      return (data != null ? _i8.LoginRequest.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i26.PaymentMethod?>()) {
-      return (data != null ? _i26.PaymentMethod.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i27.PaymentStatus?>()) {
-      return (data != null ? _i27.PaymentStatus.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i28.ReservationStatus?>()) {
-      return (data != null ? _i28.ReservationStatus.fromJson(data) : null) as T;
-    }
-    if (t == _i1.getType<_i29.SeatAssignmentStatus?>()) {
-      return (data != null ? _i29.SeatAssignmentStatus.fromJson(data) : null)
+    if (t == _i1.getType<_i9.RefreshTokenRequest?>()) {
+      return (data != null ? _i9.RefreshTokenRequest.fromJson(data) : null)
           as T;
     }
-    if (t == _i1.getType<_i30.SeatStatus?>()) {
-      return (data != null ? _i30.SeatStatus.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i10.RegisterRequest?>()) {
+      return (data != null ? _i10.RegisterRequest.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i31.SeatType?>()) {
-      return (data != null ? _i31.SeatType.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i11.ResetPasswordRequest?>()) {
+      return (data != null ? _i11.ResetPasswordRequest.fromJson(data) : null)
+          as T;
     }
-    if (t == _i1.getType<_i32.ShiftTiming?>()) {
-      return (data != null ? _i32.ShiftTiming.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i12.AuditLog?>()) {
+      return (data != null ? _i12.AuditLog.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i33.StudentStatus?>()) {
-      return (data != null ? _i33.StudentStatus.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i13.FeePlan?>()) {
+      return (data != null ? _i13.FeePlan.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i34.Greeting?>()) {
-      return (data != null ? _i34.Greeting.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i14.Floor?>()) {
+      return (data != null ? _i14.Floor.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i15.Invoice?>()) {
+      return (data != null ? _i15.Invoice.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i16.Library?>()) {
+      return (data != null ? _i16.Library.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i17.ManagerProfile?>()) {
+      return (data != null ? _i17.ManagerProfile.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i18.Notification?>()) {
+      return (data != null ? _i18.Notification.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i19.Payment?>()) {
+      return (data != null ? _i19.Payment.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i20.Seat?>()) {
+      return (data != null ? _i20.Seat.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i21.SeatAssignment?>()) {
+      return (data != null ? _i21.SeatAssignment.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i22.SeatReservation?>()) {
+      return (data != null ? _i22.SeatReservation.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i23.Section?>()) {
+      return (data != null ? _i23.Section.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i24.Student?>()) {
+      return (data != null ? _i24.Student.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i25.StudentMembership?>()) {
+      return (data != null ? _i25.StudentMembership.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i26.FeeDurationUnit?>()) {
+      return (data != null ? _i26.FeeDurationUnit.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i27.IdProofType?>()) {
+      return (data != null ? _i27.IdProofType.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i28.InvoiceStatus?>()) {
+      return (data != null ? _i28.InvoiceStatus.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i29.ManagerRole?>()) {
+      return (data != null ? _i29.ManagerRole.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i30.MembershipStatus?>()) {
+      return (data != null ? _i30.MembershipStatus.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i31.NotificationChannel?>()) {
+      return (data != null ? _i31.NotificationChannel.fromJson(data) : null)
+          as T;
+    }
+    if (t == _i1.getType<_i32.NotificationType?>()) {
+      return (data != null ? _i32.NotificationType.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i33.PaymentMethod?>()) {
+      return (data != null ? _i33.PaymentMethod.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i34.PaymentStatus?>()) {
+      return (data != null ? _i34.PaymentStatus.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i35.ReservationStatus?>()) {
+      return (data != null ? _i35.ReservationStatus.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i36.SeatAssignmentStatus?>()) {
+      return (data != null ? _i36.SeatAssignmentStatus.fromJson(data) : null)
+          as T;
+    }
+    if (t == _i1.getType<_i37.SeatStatus?>()) {
+      return (data != null ? _i37.SeatStatus.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i38.SeatType?>()) {
+      return (data != null ? _i38.SeatType.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i39.ShiftTiming?>()) {
+      return (data != null ? _i39.ShiftTiming.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i40.StudentStatus?>()) {
+      return (data != null ? _i40.StudentStatus.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i41.Greeting?>()) {
+      return (data != null ? _i41.Greeting.fromJson(data) : null) as T;
     }
     try {
       return _i3.Protocol().deserialize<T>(data, t);
@@ -2373,36 +2432,43 @@ class Protocol extends _i1.SerializationManagerServer {
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
-      _i5.AuditLog => 'AuditLog',
-      _i6.FeePlan => 'FeePlan',
-      _i7.Floor => 'Floor',
-      _i8.Invoice => 'Invoice',
-      _i9.Library => 'Library',
-      _i10.ManagerProfile => 'ManagerProfile',
-      _i11.Notification => 'Notification',
-      _i12.Payment => 'Payment',
-      _i13.Seat => 'Seat',
-      _i14.SeatAssignment => 'SeatAssignment',
-      _i15.SeatReservation => 'SeatReservation',
-      _i16.Section => 'Section',
-      _i17.Student => 'Student',
-      _i18.StudentMembership => 'StudentMembership',
-      _i19.FeeDurationUnit => 'FeeDurationUnit',
-      _i20.IdProofType => 'IdProofType',
-      _i21.InvoiceStatus => 'InvoiceStatus',
-      _i22.ManagerRole => 'ManagerRole',
-      _i23.MembershipStatus => 'MembershipStatus',
-      _i24.NotificationChannel => 'NotificationChannel',
-      _i25.NotificationType => 'NotificationType',
-      _i26.PaymentMethod => 'PaymentMethod',
-      _i27.PaymentStatus => 'PaymentStatus',
-      _i28.ReservationStatus => 'ReservationStatus',
-      _i29.SeatAssignmentStatus => 'SeatAssignmentStatus',
-      _i30.SeatStatus => 'SeatStatus',
-      _i31.SeatType => 'SeatType',
-      _i32.ShiftTiming => 'ShiftTiming',
-      _i33.StudentStatus => 'StudentStatus',
-      _i34.Greeting => 'Greeting',
+      _i5.ApiResponse => 'ApiResponse',
+      _i6.AuthResponse => 'AuthResponse',
+      _i7.ForgotPasswordRequest => 'ForgotPasswordRequest',
+      _i8.LoginRequest => 'LoginRequest',
+      _i9.RefreshTokenRequest => 'RefreshTokenRequest',
+      _i10.RegisterRequest => 'RegisterRequest',
+      _i11.ResetPasswordRequest => 'ResetPasswordRequest',
+      _i12.AuditLog => 'AuditLog',
+      _i13.FeePlan => 'FeePlan',
+      _i14.Floor => 'Floor',
+      _i15.Invoice => 'Invoice',
+      _i16.Library => 'Library',
+      _i17.ManagerProfile => 'ManagerProfile',
+      _i18.Notification => 'Notification',
+      _i19.Payment => 'Payment',
+      _i20.Seat => 'Seat',
+      _i21.SeatAssignment => 'SeatAssignment',
+      _i22.SeatReservation => 'SeatReservation',
+      _i23.Section => 'Section',
+      _i24.Student => 'Student',
+      _i25.StudentMembership => 'StudentMembership',
+      _i26.FeeDurationUnit => 'FeeDurationUnit',
+      _i27.IdProofType => 'IdProofType',
+      _i28.InvoiceStatus => 'InvoiceStatus',
+      _i29.ManagerRole => 'ManagerRole',
+      _i30.MembershipStatus => 'MembershipStatus',
+      _i31.NotificationChannel => 'NotificationChannel',
+      _i32.NotificationType => 'NotificationType',
+      _i33.PaymentMethod => 'PaymentMethod',
+      _i34.PaymentStatus => 'PaymentStatus',
+      _i35.ReservationStatus => 'ReservationStatus',
+      _i36.SeatAssignmentStatus => 'SeatAssignmentStatus',
+      _i37.SeatStatus => 'SeatStatus',
+      _i38.SeatType => 'SeatType',
+      _i39.ShiftTiming => 'ShiftTiming',
+      _i40.StudentStatus => 'StudentStatus',
+      _i41.Greeting => 'Greeting',
       _ => null,
     };
   }
@@ -2420,65 +2486,79 @@ class Protocol extends _i1.SerializationManagerServer {
     }
 
     switch (data) {
-      case _i5.AuditLog():
+      case _i5.ApiResponse():
+        return 'ApiResponse';
+      case _i6.AuthResponse():
+        return 'AuthResponse';
+      case _i7.ForgotPasswordRequest():
+        return 'ForgotPasswordRequest';
+      case _i8.LoginRequest():
+        return 'LoginRequest';
+      case _i9.RefreshTokenRequest():
+        return 'RefreshTokenRequest';
+      case _i10.RegisterRequest():
+        return 'RegisterRequest';
+      case _i11.ResetPasswordRequest():
+        return 'ResetPasswordRequest';
+      case _i12.AuditLog():
         return 'AuditLog';
-      case _i6.FeePlan():
+      case _i13.FeePlan():
         return 'FeePlan';
-      case _i7.Floor():
+      case _i14.Floor():
         return 'Floor';
-      case _i8.Invoice():
+      case _i15.Invoice():
         return 'Invoice';
-      case _i9.Library():
+      case _i16.Library():
         return 'Library';
-      case _i10.ManagerProfile():
+      case _i17.ManagerProfile():
         return 'ManagerProfile';
-      case _i11.Notification():
+      case _i18.Notification():
         return 'Notification';
-      case _i12.Payment():
+      case _i19.Payment():
         return 'Payment';
-      case _i13.Seat():
+      case _i20.Seat():
         return 'Seat';
-      case _i14.SeatAssignment():
+      case _i21.SeatAssignment():
         return 'SeatAssignment';
-      case _i15.SeatReservation():
+      case _i22.SeatReservation():
         return 'SeatReservation';
-      case _i16.Section():
+      case _i23.Section():
         return 'Section';
-      case _i17.Student():
+      case _i24.Student():
         return 'Student';
-      case _i18.StudentMembership():
+      case _i25.StudentMembership():
         return 'StudentMembership';
-      case _i19.FeeDurationUnit():
+      case _i26.FeeDurationUnit():
         return 'FeeDurationUnit';
-      case _i20.IdProofType():
+      case _i27.IdProofType():
         return 'IdProofType';
-      case _i21.InvoiceStatus():
+      case _i28.InvoiceStatus():
         return 'InvoiceStatus';
-      case _i22.ManagerRole():
+      case _i29.ManagerRole():
         return 'ManagerRole';
-      case _i23.MembershipStatus():
+      case _i30.MembershipStatus():
         return 'MembershipStatus';
-      case _i24.NotificationChannel():
+      case _i31.NotificationChannel():
         return 'NotificationChannel';
-      case _i25.NotificationType():
+      case _i32.NotificationType():
         return 'NotificationType';
-      case _i26.PaymentMethod():
+      case _i33.PaymentMethod():
         return 'PaymentMethod';
-      case _i27.PaymentStatus():
+      case _i34.PaymentStatus():
         return 'PaymentStatus';
-      case _i28.ReservationStatus():
+      case _i35.ReservationStatus():
         return 'ReservationStatus';
-      case _i29.SeatAssignmentStatus():
+      case _i36.SeatAssignmentStatus():
         return 'SeatAssignmentStatus';
-      case _i30.SeatStatus():
+      case _i37.SeatStatus():
         return 'SeatStatus';
-      case _i31.SeatType():
+      case _i38.SeatType():
         return 'SeatType';
-      case _i32.ShiftTiming():
+      case _i39.ShiftTiming():
         return 'ShiftTiming';
-      case _i33.StudentStatus():
+      case _i40.StudentStatus():
         return 'StudentStatus';
-      case _i34.Greeting():
+      case _i41.Greeting():
         return 'Greeting';
     }
     className = _i2.Protocol().getClassNameForObject(data);
@@ -2502,95 +2582,116 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'ApiResponse') {
+      return deserialize<_i5.ApiResponse>(data['data']);
+    }
+    if (dataClassName == 'AuthResponse') {
+      return deserialize<_i6.AuthResponse>(data['data']);
+    }
+    if (dataClassName == 'ForgotPasswordRequest') {
+      return deserialize<_i7.ForgotPasswordRequest>(data['data']);
+    }
+    if (dataClassName == 'LoginRequest') {
+      return deserialize<_i8.LoginRequest>(data['data']);
+    }
+    if (dataClassName == 'RefreshTokenRequest') {
+      return deserialize<_i9.RefreshTokenRequest>(data['data']);
+    }
+    if (dataClassName == 'RegisterRequest') {
+      return deserialize<_i10.RegisterRequest>(data['data']);
+    }
+    if (dataClassName == 'ResetPasswordRequest') {
+      return deserialize<_i11.ResetPasswordRequest>(data['data']);
+    }
     if (dataClassName == 'AuditLog') {
-      return deserialize<_i5.AuditLog>(data['data']);
+      return deserialize<_i12.AuditLog>(data['data']);
     }
     if (dataClassName == 'FeePlan') {
-      return deserialize<_i6.FeePlan>(data['data']);
+      return deserialize<_i13.FeePlan>(data['data']);
     }
     if (dataClassName == 'Floor') {
-      return deserialize<_i7.Floor>(data['data']);
+      return deserialize<_i14.Floor>(data['data']);
     }
     if (dataClassName == 'Invoice') {
-      return deserialize<_i8.Invoice>(data['data']);
+      return deserialize<_i15.Invoice>(data['data']);
     }
     if (dataClassName == 'Library') {
-      return deserialize<_i9.Library>(data['data']);
+      return deserialize<_i16.Library>(data['data']);
     }
     if (dataClassName == 'ManagerProfile') {
-      return deserialize<_i10.ManagerProfile>(data['data']);
+      return deserialize<_i17.ManagerProfile>(data['data']);
     }
     if (dataClassName == 'Notification') {
-      return deserialize<_i11.Notification>(data['data']);
+      return deserialize<_i18.Notification>(data['data']);
     }
     if (dataClassName == 'Payment') {
-      return deserialize<_i12.Payment>(data['data']);
+      return deserialize<_i19.Payment>(data['data']);
     }
     if (dataClassName == 'Seat') {
-      return deserialize<_i13.Seat>(data['data']);
+      return deserialize<_i20.Seat>(data['data']);
     }
     if (dataClassName == 'SeatAssignment') {
-      return deserialize<_i14.SeatAssignment>(data['data']);
+      return deserialize<_i21.SeatAssignment>(data['data']);
     }
     if (dataClassName == 'SeatReservation') {
-      return deserialize<_i15.SeatReservation>(data['data']);
+      return deserialize<_i22.SeatReservation>(data['data']);
     }
     if (dataClassName == 'Section') {
-      return deserialize<_i16.Section>(data['data']);
+      return deserialize<_i23.Section>(data['data']);
     }
     if (dataClassName == 'Student') {
-      return deserialize<_i17.Student>(data['data']);
+      return deserialize<_i24.Student>(data['data']);
     }
     if (dataClassName == 'StudentMembership') {
-      return deserialize<_i18.StudentMembership>(data['data']);
+      return deserialize<_i25.StudentMembership>(data['data']);
     }
     if (dataClassName == 'FeeDurationUnit') {
-      return deserialize<_i19.FeeDurationUnit>(data['data']);
+      return deserialize<_i26.FeeDurationUnit>(data['data']);
     }
     if (dataClassName == 'IdProofType') {
-      return deserialize<_i20.IdProofType>(data['data']);
+      return deserialize<_i27.IdProofType>(data['data']);
     }
     if (dataClassName == 'InvoiceStatus') {
-      return deserialize<_i21.InvoiceStatus>(data['data']);
+      return deserialize<_i28.InvoiceStatus>(data['data']);
     }
     if (dataClassName == 'ManagerRole') {
-      return deserialize<_i22.ManagerRole>(data['data']);
+      return deserialize<_i29.ManagerRole>(data['data']);
     }
     if (dataClassName == 'MembershipStatus') {
-      return deserialize<_i23.MembershipStatus>(data['data']);
+      return deserialize<_i30.MembershipStatus>(data['data']);
     }
     if (dataClassName == 'NotificationChannel') {
-      return deserialize<_i24.NotificationChannel>(data['data']);
+      return deserialize<_i31.NotificationChannel>(data['data']);
     }
     if (dataClassName == 'NotificationType') {
-      return deserialize<_i25.NotificationType>(data['data']);
+      return deserialize<_i32.NotificationType>(data['data']);
     }
     if (dataClassName == 'PaymentMethod') {
-      return deserialize<_i26.PaymentMethod>(data['data']);
+      return deserialize<_i33.PaymentMethod>(data['data']);
     }
     if (dataClassName == 'PaymentStatus') {
-      return deserialize<_i27.PaymentStatus>(data['data']);
+      return deserialize<_i34.PaymentStatus>(data['data']);
     }
     if (dataClassName == 'ReservationStatus') {
-      return deserialize<_i28.ReservationStatus>(data['data']);
+      return deserialize<_i35.ReservationStatus>(data['data']);
     }
     if (dataClassName == 'SeatAssignmentStatus') {
-      return deserialize<_i29.SeatAssignmentStatus>(data['data']);
+      return deserialize<_i36.SeatAssignmentStatus>(data['data']);
     }
     if (dataClassName == 'SeatStatus') {
-      return deserialize<_i30.SeatStatus>(data['data']);
+      return deserialize<_i37.SeatStatus>(data['data']);
     }
     if (dataClassName == 'SeatType') {
-      return deserialize<_i31.SeatType>(data['data']);
+      return deserialize<_i38.SeatType>(data['data']);
     }
     if (dataClassName == 'ShiftTiming') {
-      return deserialize<_i32.ShiftTiming>(data['data']);
+      return deserialize<_i39.ShiftTiming>(data['data']);
     }
     if (dataClassName == 'StudentStatus') {
-      return deserialize<_i33.StudentStatus>(data['data']);
+      return deserialize<_i40.StudentStatus>(data['data']);
     }
     if (dataClassName == 'Greeting') {
-      return deserialize<_i34.Greeting>(data['data']);
+      return deserialize<_i41.Greeting>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
@@ -2628,34 +2729,34 @@ class Protocol extends _i1.SerializationManagerServer {
       }
     }
     switch (t) {
-      case _i5.AuditLog:
-        return _i5.AuditLog.t;
-      case _i6.FeePlan:
-        return _i6.FeePlan.t;
-      case _i7.Floor:
-        return _i7.Floor.t;
-      case _i8.Invoice:
-        return _i8.Invoice.t;
-      case _i9.Library:
-        return _i9.Library.t;
-      case _i10.ManagerProfile:
-        return _i10.ManagerProfile.t;
-      case _i11.Notification:
-        return _i11.Notification.t;
-      case _i12.Payment:
-        return _i12.Payment.t;
-      case _i13.Seat:
-        return _i13.Seat.t;
-      case _i14.SeatAssignment:
-        return _i14.SeatAssignment.t;
-      case _i15.SeatReservation:
-        return _i15.SeatReservation.t;
-      case _i16.Section:
-        return _i16.Section.t;
-      case _i17.Student:
-        return _i17.Student.t;
-      case _i18.StudentMembership:
-        return _i18.StudentMembership.t;
+      case _i12.AuditLog:
+        return _i12.AuditLog.t;
+      case _i13.FeePlan:
+        return _i13.FeePlan.t;
+      case _i14.Floor:
+        return _i14.Floor.t;
+      case _i15.Invoice:
+        return _i15.Invoice.t;
+      case _i16.Library:
+        return _i16.Library.t;
+      case _i17.ManagerProfile:
+        return _i17.ManagerProfile.t;
+      case _i18.Notification:
+        return _i18.Notification.t;
+      case _i19.Payment:
+        return _i19.Payment.t;
+      case _i20.Seat:
+        return _i20.Seat.t;
+      case _i21.SeatAssignment:
+        return _i21.SeatAssignment.t;
+      case _i22.SeatReservation:
+        return _i22.SeatReservation.t;
+      case _i23.Section:
+        return _i23.Section.t;
+      case _i24.Student:
+        return _i24.Student.t;
+      case _i25.StudentMembership:
+        return _i25.StudentMembership.t;
     }
     return null;
   }

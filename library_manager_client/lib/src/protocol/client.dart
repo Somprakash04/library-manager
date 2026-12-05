@@ -17,9 +17,23 @@ import 'package:serverpod_client/serverpod_client.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _i4;
-import 'package:library_manager_client/src/protocol/greetings/greeting.dart'
+import 'package:library_manager_client/src/protocol/dtos/auth/auth_response.dart'
     as _i5;
-import 'protocol.dart' as _i6;
+import 'package:library_manager_client/src/protocol/dtos/auth/register_request.dart'
+    as _i6;
+import 'package:library_manager_client/src/protocol/dtos/auth/login_request.dart'
+    as _i7;
+import 'package:library_manager_client/src/protocol/dtos/auth/refresh_token_request.dart'
+    as _i8;
+import 'package:library_manager_client/src/protocol/dtos/auth/api_response.dart'
+    as _i9;
+import 'package:library_manager_client/src/protocol/dtos/auth/forgot_password_request.dart'
+    as _i10;
+import 'package:library_manager_client/src/protocol/dtos/auth/reset_password_request.dart'
+    as _i11;
+import 'package:library_manager_client/src/protocol/greetings/greeting.dart'
+    as _i12;
+import 'protocol.dart' as _i13;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
@@ -242,6 +256,81 @@ class EndpointJwtRefresh extends _i4.EndpointRefreshJwtTokens {
   );
 }
 
+/// Endpoint exposing authentication, token management, and profile operations.
+/// Follows strict Clean Architecture: Zero business logic resides in this controller.
+/// {@category Endpoint}
+class EndpointAuth extends _i2.EndpointRef {
+  EndpointAuth(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'auth';
+
+  /// POST /api/auth/register
+  /// Registers a new library manager and provisions the initial library branch.
+  _i3.Future<_i5.AuthResponse> register(_i6.RegisterRequest request) =>
+      caller.callServerEndpoint<_i5.AuthResponse>(
+        'auth',
+        'register',
+        {'request': request},
+      );
+
+  /// POST /api/auth/login
+  /// Authenticates manager credentials and returns JWT access & refresh tokens.
+  _i3.Future<_i5.AuthResponse> login(_i7.LoginRequest request) =>
+      caller.callServerEndpoint<_i5.AuthResponse>(
+        'auth',
+        'login',
+        {'request': request},
+      );
+
+  /// POST /api/auth/refresh
+  /// Renews an expired access token using a valid refresh token.
+  _i3.Future<_i5.AuthResponse> refresh(_i8.RefreshTokenRequest request) =>
+      caller.callServerEndpoint<_i5.AuthResponse>(
+        'auth',
+        'refresh',
+        {'request': request},
+      );
+
+  /// POST /api/auth/logout
+  /// Revokes active session tokens for the current user.
+  _i3.Future<_i9.ApiResponse> logout() =>
+      caller.callServerEndpoint<_i9.ApiResponse>(
+        'auth',
+        'logout',
+        {},
+      );
+
+  /// POST /api/auth/forgot-password
+  /// Initiates password recovery process.
+  _i3.Future<_i9.ApiResponse> forgotPassword(
+    _i10.ForgotPasswordRequest request,
+  ) => caller.callServerEndpoint<_i9.ApiResponse>(
+    'auth',
+    'forgotPassword',
+    {'request': request},
+  );
+
+  /// POST /api/auth/reset-password
+  /// Resets password using verification code.
+  _i3.Future<_i9.ApiResponse> resetPassword(
+    _i11.ResetPasswordRequest request,
+  ) => caller.callServerEndpoint<_i9.ApiResponse>(
+    'auth',
+    'resetPassword',
+    {'request': request},
+  );
+
+  /// GET /api/auth/me
+  /// Returns the current authenticated manager profile and branch details.
+  _i3.Future<_i5.AuthResponse> me() =>
+      caller.callServerEndpoint<_i5.AuthResponse>(
+        'auth',
+        'me',
+        {},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -252,8 +341,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i5.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i5.Greeting>(
+  _i3.Future<_i12.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i12.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -291,7 +380,7 @@ class Client extends _i2.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i6.Protocol(),
+         _i13.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -302,6 +391,7 @@ class Client extends _i2.ServerpodClientShared {
        ) {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
+    auth = EndpointAuth(this);
     greeting = EndpointGreeting(this);
     modules = Modules(this);
   }
@@ -309,6 +399,8 @@ class Client extends _i2.ServerpodClientShared {
   late final EndpointEmailIdp emailIdp;
 
   late final EndpointJwtRefresh jwtRefresh;
+
+  late final EndpointAuth auth;
 
   late final EndpointGreeting greeting;
 
@@ -318,6 +410,7 @@ class Client extends _i2.ServerpodClientShared {
   Map<String, _i2.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'auth': auth,
     'greeting': greeting,
   };
 

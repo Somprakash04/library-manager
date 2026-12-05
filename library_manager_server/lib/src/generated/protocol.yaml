@@ -9,5 +9,13 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+auth:
+  - register:
+  - login:
+  - refresh:
+  - logout:
+  - forgotPassword:
+  - resetPassword:
+  - me:
 greeting:
   - hello:
