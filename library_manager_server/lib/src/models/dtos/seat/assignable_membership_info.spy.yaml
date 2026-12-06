@@ -1,0 +1,8 @@
+class: AssignableMembershipInfo
+fields:
+  membershipId: UuidValue
+  studentId: UuidValue
+  studentName: String
+  studentPhone: String
+  planName: String
+  endDate: DateTime

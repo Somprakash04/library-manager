@@ -1,0 +1,7 @@
+class: CreateSectionRequest
+fields:
+  floorId: UuidValue
+  name: String
+  sectionType: String
+  gridRows: int
+  gridColumns: int

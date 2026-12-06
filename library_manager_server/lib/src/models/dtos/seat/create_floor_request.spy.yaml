@@ -1,0 +1,5 @@
+class: CreateFloorRequest
+fields:
+  name: String
+  floorNumber: int
+  description: String?

@@ -1,0 +1,10 @@
+class: BulkCreateSeatsRequest
+fields:
+  sectionId: UuidValue
+  prefix: String
+  rows: int
+  columns: int
+  startNumber: int, default=1
+  seatType: SeatType
+  hasPowerSocket: bool, default=true
+  hasLocker: bool, default=false

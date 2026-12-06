@@ -15,21 +15,39 @@ import 'package:serverpod/serverpod.dart' as _i1;
 import '../auth/email_idp_endpoint.dart' as _i2;
 import '../auth/jwt_refresh_endpoint.dart' as _i3;
 import '../endpoints/auth_endpoint.dart' as _i4;
-import '../greetings/greeting_endpoint.dart' as _i5;
+import '../endpoints/floor_endpoint.dart' as _i5;
+import '../endpoints/seat_endpoint.dart' as _i6;
+import '../greetings/greeting_endpoint.dart' as _i7;
 import 'package:library_manager_server/src/generated/dtos/auth/register_request.dart'
-    as _i6;
-import 'package:library_manager_server/src/generated/dtos/auth/login_request.dart'
-    as _i7;
-import 'package:library_manager_server/src/generated/dtos/auth/refresh_token_request.dart'
     as _i8;
-import 'package:library_manager_server/src/generated/dtos/auth/forgot_password_request.dart'
+import 'package:library_manager_server/src/generated/dtos/auth/login_request.dart'
     as _i9;
-import 'package:library_manager_server/src/generated/dtos/auth/reset_password_request.dart'
+import 'package:library_manager_server/src/generated/dtos/auth/refresh_token_request.dart'
     as _i10;
-import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+import 'package:library_manager_server/src/generated/dtos/auth/forgot_password_request.dart'
     as _i11;
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+import 'package:library_manager_server/src/generated/dtos/auth/reset_password_request.dart'
     as _i12;
+import 'package:library_manager_server/src/generated/dtos/seat/create_floor_request.dart'
+    as _i13;
+import 'package:library_manager_server/src/generated/dtos/seat/create_section_request.dart'
+    as _i14;
+import 'package:library_manager_server/src/generated/dtos/seat/create_seat_request.dart'
+    as _i15;
+import 'package:library_manager_server/src/generated/dtos/seat/bulk_create_seats_request.dart'
+    as _i16;
+import 'package:library_manager_server/src/generated/dtos/seat/seat_filter_request.dart'
+    as _i17;
+import 'package:library_manager_server/src/generated/dtos/seat/update_seat_request.dart'
+    as _i18;
+import 'package:library_manager_server/src/generated/dtos/seat/assign_seat_request.dart'
+    as _i19;
+import 'package:library_manager_server/src/generated/dtos/seat/release_seat_request.dart'
+    as _i20;
+import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+    as _i21;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _i22;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -53,7 +71,19 @@ class Endpoints extends _i1.EndpointDispatch {
           'auth',
           null,
         ),
-      'greeting': _i5.GreetingEndpoint()
+      'floor': _i5.FloorEndpoint()
+        ..initialize(
+          server,
+          'floor',
+          null,
+        ),
+      'seat': _i6.SeatEndpoint()
+        ..initialize(
+          server,
+          'seat',
+          null,
+        ),
+      'greeting': _i7.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -273,7 +303,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'request': _i1.ParameterDescription(
               name: 'request',
-              type: _i1.getType<_i6.RegisterRequest>(),
+              type: _i1.getType<_i8.RegisterRequest>(),
               nullable: false,
             ),
           },
@@ -291,7 +321,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'request': _i1.ParameterDescription(
               name: 'request',
-              type: _i1.getType<_i7.LoginRequest>(),
+              type: _i1.getType<_i9.LoginRequest>(),
               nullable: false,
             ),
           },
@@ -309,7 +339,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'request': _i1.ParameterDescription(
               name: 'request',
-              type: _i1.getType<_i8.RefreshTokenRequest>(),
+              type: _i1.getType<_i10.RefreshTokenRequest>(),
               nullable: false,
             ),
           },
@@ -337,7 +367,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'request': _i1.ParameterDescription(
               name: 'request',
-              type: _i1.getType<_i9.ForgotPasswordRequest>(),
+              type: _i1.getType<_i11.ForgotPasswordRequest>(),
               nullable: false,
             ),
           },
@@ -355,7 +385,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'request': _i1.ParameterDescription(
               name: 'request',
-              type: _i1.getType<_i10.ResetPasswordRequest>(),
+              type: _i1.getType<_i12.ResetPasswordRequest>(),
               nullable: false,
             ),
           },
@@ -379,6 +409,238 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['floor'] = _i1.EndpointConnector(
+      name: 'floor',
+      endpoint: endpoints['floor']!,
+      methodConnectors: {
+        'createFloor': _i1.MethodConnector(
+          name: 'createFloor',
+          params: {
+            'request': _i1.ParameterDescription(
+              name: 'request',
+              type: _i1.getType<_i13.CreateFloorRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['floor'] as _i5.FloorEndpoint).createFloor(
+                session,
+                params['request'],
+              ),
+        ),
+        'listFloors': _i1.MethodConnector(
+          name: 'listFloors',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['floor'] as _i5.FloorEndpoint).listFloors(session),
+        ),
+        'createSection': _i1.MethodConnector(
+          name: 'createSection',
+          params: {
+            'request': _i1.ParameterDescription(
+              name: 'request',
+              type: _i1.getType<_i14.CreateSectionRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['floor'] as _i5.FloorEndpoint).createSection(
+                    session,
+                    params['request'],
+                  ),
+        ),
+        'listSections': _i1.MethodConnector(
+          name: 'listSections',
+          params: {
+            'floorId': _i1.ParameterDescription(
+              name: 'floorId',
+              type: _i1.getType<_i1.UuidValue?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['floor'] as _i5.FloorEndpoint).listSections(
+                session,
+                floorId: params['floorId'],
+              ),
+        ),
+      },
+    );
+    connectors['seat'] = _i1.EndpointConnector(
+      name: 'seat',
+      endpoint: endpoints['seat']!,
+      methodConnectors: {
+        'createSeat': _i1.MethodConnector(
+          name: 'createSeat',
+          params: {
+            'request': _i1.ParameterDescription(
+              name: 'request',
+              type: _i1.getType<_i15.CreateSeatRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint).createSeat(
+                session,
+                params['request'],
+              ),
+        ),
+        'bulkCreateSeats': _i1.MethodConnector(
+          name: 'bulkCreateSeats',
+          params: {
+            'request': _i1.ParameterDescription(
+              name: 'request',
+              type: _i1.getType<_i16.BulkCreateSeatsRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['seat'] as _i6.SeatEndpoint).bulkCreateSeats(
+                    session,
+                    params['request'],
+                  ),
+        ),
+        'getFloorLayout': _i1.MethodConnector(
+          name: 'getFloorLayout',
+          params: {
+            'filter': _i1.ParameterDescription(
+              name: 'filter',
+              type: _i1.getType<_i17.SeatFilterRequest?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint).getFloorLayout(
+                session,
+                filter: params['filter'],
+              ),
+        ),
+        'getSeat': _i1.MethodConnector(
+          name: 'getSeat',
+          params: {
+            'seatId': _i1.ParameterDescription(
+              name: 'seatId',
+              type: _i1.getType<_i1.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint).getSeat(
+                session,
+                params['seatId'],
+              ),
+        ),
+        'updateSeat': _i1.MethodConnector(
+          name: 'updateSeat',
+          params: {
+            'request': _i1.ParameterDescription(
+              name: 'request',
+              type: _i1.getType<_i18.UpdateSeatRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint).updateSeat(
+                session,
+                params['request'],
+              ),
+        ),
+        'deleteSeat': _i1.MethodConnector(
+          name: 'deleteSeat',
+          params: {
+            'seatId': _i1.ParameterDescription(
+              name: 'seatId',
+              type: _i1.getType<_i1.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint).deleteSeat(
+                session,
+                params['seatId'],
+              ),
+        ),
+        'assignSeat': _i1.MethodConnector(
+          name: 'assignSeat',
+          params: {
+            'request': _i1.ParameterDescription(
+              name: 'request',
+              type: _i1.getType<_i19.AssignSeatRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint).assignSeat(
+                session,
+                params['request'],
+              ),
+        ),
+        'releaseSeat': _i1.MethodConnector(
+          name: 'releaseSeat',
+          params: {
+            'request': _i1.ParameterDescription(
+              name: 'request',
+              type: _i1.getType<_i20.ReleaseSeatRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint).releaseSeat(
+                session,
+                params['request'],
+              ),
+        ),
+        'listAssignableMemberships': _i1.MethodConnector(
+          name: 'listAssignableMemberships',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['seat'] as _i6.SeatEndpoint)
+                  .listAssignableMemberships(session),
+        ),
+      },
+    );
     connectors['greeting'] = _i1.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -396,16 +658,16 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i5.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i7.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i11.Endpoints()
+    modules['serverpod_auth_idp'] = _i21.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i12.Endpoints()
+    modules['serverpod_auth_core'] = _i22.Endpoints()
       ..initializeEndpoints(server);
   }
 }

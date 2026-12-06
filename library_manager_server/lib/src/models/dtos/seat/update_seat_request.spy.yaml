@@ -1,0 +1,10 @@
+class: UpdateSeatRequest
+fields:
+  seatId: UuidValue
+  seatNumber: String?
+  rowIndex: int?
+  colIndex: int?
+  seatType: SeatType?
+  status: SeatStatus?
+  hasPowerSocket: bool?
+  hasLocker: bool?

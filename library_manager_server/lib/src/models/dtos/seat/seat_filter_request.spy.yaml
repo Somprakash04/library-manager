@@ -1,0 +1,8 @@
+class: SeatFilterRequest
+fields:
+  floorId: UuidValue?
+  sectionId: UuidValue?
+  status: SeatStatus?
+  seatType: SeatType?
+  shiftTiming: ShiftTiming?
+  searchQuery: String?

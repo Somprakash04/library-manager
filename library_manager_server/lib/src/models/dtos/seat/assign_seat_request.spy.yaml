@@ -1,0 +1,6 @@
+class: AssignSeatRequest
+fields:
+  seatId: UuidValue
+  studentMembershipId: UuidValue
+  shiftTiming: ShiftTiming
+  notes: String?

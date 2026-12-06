@@ -1,0 +1,9 @@
+class: CreateSeatRequest
+fields:
+  sectionId: UuidValue
+  seatNumber: String
+  rowIndex: int
+  colIndex: int
+  seatType: SeatType
+  hasPowerSocket: bool, default=true
+  hasLocker: bool, default=false

@@ -1,0 +1,6 @@
+class: ReleaseSeatRequest
+fields:
+  seatId: UuidValue
+  assignmentId: UuidValue?
+  shiftTiming: ShiftTiming?
+  notes: String?

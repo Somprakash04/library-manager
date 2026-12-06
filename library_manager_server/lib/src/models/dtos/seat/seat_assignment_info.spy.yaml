@@ -1,0 +1,6 @@
+class: SeatAssignmentInfo
+fields:
+  assignment: SeatAssignment
+  studentName: String
+  studentEmail: String
+  studentPhone: String

@@ -1,0 +1,10 @@
+class: FloorLayoutResponse
+fields:
+  floors: List<Floor>
+  sections: List<Section>
+  seats: List<SeatDetailResponse>
+  totalCount: int
+  vacantCount: int
+  occupiedCount: int
+  reservedCount: int
+  maintenanceCount: int

@@ -1,0 +1,6 @@
+class: SeatDetailResponse
+fields:
+  seat: Seat
+  floor: Floor
+  section: Section
+  activeAssignments: List<SeatAssignmentInfo>

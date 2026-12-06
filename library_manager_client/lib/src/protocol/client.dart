@@ -31,9 +31,36 @@ import 'package:library_manager_client/src/protocol/dtos/auth/forgot_password_re
     as _i10;
 import 'package:library_manager_client/src/protocol/dtos/auth/reset_password_request.dart'
     as _i11;
-import 'package:library_manager_client/src/protocol/greetings/greeting.dart'
+import 'package:library_manager_client/src/protocol/entities/floor.dart'
     as _i12;
-import 'protocol.dart' as _i13;
+import 'package:library_manager_client/src/protocol/dtos/seat/create_floor_request.dart'
+    as _i13;
+import 'package:library_manager_client/src/protocol/entities/section.dart'
+    as _i14;
+import 'package:library_manager_client/src/protocol/dtos/seat/create_section_request.dart'
+    as _i15;
+import 'package:library_manager_client/src/protocol/dtos/seat/seat_detail_response.dart'
+    as _i16;
+import 'package:library_manager_client/src/protocol/dtos/seat/create_seat_request.dart'
+    as _i17;
+import 'package:library_manager_client/src/protocol/entities/seat.dart' as _i18;
+import 'package:library_manager_client/src/protocol/dtos/seat/bulk_create_seats_request.dart'
+    as _i19;
+import 'package:library_manager_client/src/protocol/dtos/seat/floor_layout_response.dart'
+    as _i20;
+import 'package:library_manager_client/src/protocol/dtos/seat/seat_filter_request.dart'
+    as _i21;
+import 'package:library_manager_client/src/protocol/dtos/seat/update_seat_request.dart'
+    as _i22;
+import 'package:library_manager_client/src/protocol/dtos/seat/assign_seat_request.dart'
+    as _i23;
+import 'package:library_manager_client/src/protocol/dtos/seat/release_seat_request.dart'
+    as _i24;
+import 'package:library_manager_client/src/protocol/dtos/seat/assignable_membership_info.dart'
+    as _i25;
+import 'package:library_manager_client/src/protocol/greetings/greeting.dart'
+    as _i26;
+import 'protocol.dart' as _i27;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
@@ -331,6 +358,122 @@ class EndpointAuth extends _i2.EndpointRef {
       );
 }
 
+/// Thin controller exposing Floor and Section management operations.
+/// {@category Endpoint}
+class EndpointFloor extends _i2.EndpointRef {
+  EndpointFloor(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'floor';
+
+  _i3.Future<_i12.Floor> createFloor(_i13.CreateFloorRequest request) =>
+      caller.callServerEndpoint<_i12.Floor>(
+        'floor',
+        'createFloor',
+        {'request': request},
+      );
+
+  _i3.Future<List<_i12.Floor>> listFloors() =>
+      caller.callServerEndpoint<List<_i12.Floor>>(
+        'floor',
+        'listFloors',
+        {},
+      );
+
+  _i3.Future<_i14.Section> createSection(_i15.CreateSectionRequest request) =>
+      caller.callServerEndpoint<_i14.Section>(
+        'floor',
+        'createSection',
+        {'request': request},
+      );
+
+  _i3.Future<List<_i14.Section>> listSections({_i2.UuidValue? floorId}) =>
+      caller.callServerEndpoint<List<_i14.Section>>(
+        'floor',
+        'listSections',
+        {'floorId': floorId},
+      );
+}
+
+/// Thin controller exposing Seat CRUD, visual floor layout queries,
+/// and transactional seat assignment / release endpoints.
+/// {@category Endpoint}
+class EndpointSeat extends _i2.EndpointRef {
+  EndpointSeat(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'seat';
+
+  _i3.Future<_i16.SeatDetailResponse> createSeat(
+    _i17.CreateSeatRequest request,
+  ) => caller.callServerEndpoint<_i16.SeatDetailResponse>(
+    'seat',
+    'createSeat',
+    {'request': request},
+  );
+
+  _i3.Future<List<_i18.Seat>> bulkCreateSeats(
+    _i19.BulkCreateSeatsRequest request,
+  ) => caller.callServerEndpoint<List<_i18.Seat>>(
+    'seat',
+    'bulkCreateSeats',
+    {'request': request},
+  );
+
+  _i3.Future<_i20.FloorLayoutResponse> getFloorLayout({
+    _i21.SeatFilterRequest? filter,
+  }) => caller.callServerEndpoint<_i20.FloorLayoutResponse>(
+    'seat',
+    'getFloorLayout',
+    {'filter': filter},
+  );
+
+  _i3.Future<_i16.SeatDetailResponse> getSeat(_i2.UuidValue seatId) =>
+      caller.callServerEndpoint<_i16.SeatDetailResponse>(
+        'seat',
+        'getSeat',
+        {'seatId': seatId},
+      );
+
+  _i3.Future<_i16.SeatDetailResponse> updateSeat(
+    _i22.UpdateSeatRequest request,
+  ) => caller.callServerEndpoint<_i16.SeatDetailResponse>(
+    'seat',
+    'updateSeat',
+    {'request': request},
+  );
+
+  _i3.Future<_i9.ApiResponse> deleteSeat(_i2.UuidValue seatId) =>
+      caller.callServerEndpoint<_i9.ApiResponse>(
+        'seat',
+        'deleteSeat',
+        {'seatId': seatId},
+      );
+
+  _i3.Future<_i16.SeatDetailResponse> assignSeat(
+    _i23.AssignSeatRequest request,
+  ) => caller.callServerEndpoint<_i16.SeatDetailResponse>(
+    'seat',
+    'assignSeat',
+    {'request': request},
+  );
+
+  _i3.Future<_i16.SeatDetailResponse> releaseSeat(
+    _i24.ReleaseSeatRequest request,
+  ) => caller.callServerEndpoint<_i16.SeatDetailResponse>(
+    'seat',
+    'releaseSeat',
+    {'request': request},
+  );
+
+  _i3.Future<List<_i25.AssignableMembershipInfo>> listAssignableMemberships() =>
+      caller.callServerEndpoint<List<_i25.AssignableMembershipInfo>>(
+        'seat',
+        'listAssignableMemberships',
+        {},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -341,8 +484,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i12.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i12.Greeting>(
+  _i3.Future<_i26.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i26.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -380,7 +523,7 @@ class Client extends _i2.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i13.Protocol(),
+         _i27.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -392,6 +535,8 @@ class Client extends _i2.ServerpodClientShared {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
     auth = EndpointAuth(this);
+    floor = EndpointFloor(this);
+    seat = EndpointSeat(this);
     greeting = EndpointGreeting(this);
     modules = Modules(this);
   }
@@ -402,6 +547,10 @@ class Client extends _i2.ServerpodClientShared {
 
   late final EndpointAuth auth;
 
+  late final EndpointFloor floor;
+
+  late final EndpointSeat seat;
+
   late final EndpointGreeting greeting;
 
   late final Modules modules;
@@ -411,6 +560,8 @@ class Client extends _i2.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'auth': auth,
+    'floor': floor,
+    'seat': seat,
     'greeting': greeting,
   };
 

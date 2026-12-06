@@ -4,6 +4,7 @@ import 'package:library_manager_client/library_manager_client.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../seats/presentation/screens/seats_screen.dart';
 
 /// Authenticated workspace shell for the Library Manager.
 /// Adapts between a permanent NavigationRail on tablet/desktop and a
@@ -145,13 +146,15 @@ class _ManagerShellScreenState extends ConsumerState<ManagerShellScreen> {
             ),
           if (isWide) const VerticalDivider(width: 1),
           Expanded(
-            child: _selectedIndex == 0
-                ? _AuthenticatedOverview(manager: manager, branch: branch)
-                : _UpcomingModuleView(
-                    icon: currentDest.selectedIcon,
-                    title: currentDest.label,
-                    subtitle: currentDest.phaseHint,
-                  ),
+            child: switch (_selectedIndex) {
+              0 => _AuthenticatedOverview(manager: manager, branch: branch),
+              1 => const SeatsScreen(),
+              _ => _UpcomingModuleView(
+                icon: currentDest.selectedIcon,
+                title: currentDest.label,
+                subtitle: currentDest.phaseHint,
+              ),
+            },
           ),
         ],
       ),

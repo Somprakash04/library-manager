@@ -17,5 +17,20 @@ auth:
   - forgotPassword:
   - resetPassword:
   - me:
+floor:
+  - createFloor:
+  - listFloors:
+  - createSection:
+  - listSections:
+seat:
+  - createSeat:
+  - bulkCreateSeats:
+  - getFloorLayout:
+  - getSeat:
+  - updateSeat:
+  - deleteSeat:
+  - assignSeat:
+  - releaseSeat:
+  - listAssignableMemberships:
 greeting:
   - hello:
