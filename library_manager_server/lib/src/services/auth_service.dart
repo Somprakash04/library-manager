@@ -13,7 +13,7 @@ class AuthService {
   final ManagerRepository _managerRepository;
 
   AuthService({ManagerRepository? managerRepository})
-      : _managerRepository = managerRepository ?? ManagerRepository();
+    : _managerRepository = managerRepository ?? ManagerRepository();
 
   /// Registers a new Library and its initial ManagerProfile atomically.
   Future<AuthResponse> registerManager(
@@ -27,15 +27,21 @@ class AuthService {
     final normalizedSlug = request.librarySlug.trim().toLowerCase();
 
     // 2. Business rule: Prevent duplicate email
-    final existingManager =
-        await _managerRepository.findManagerByEmail(session, normalizedEmail);
+    final existingManager = await _managerRepository.findManagerByEmail(
+      session,
+      normalizedEmail,
+    );
     if (existingManager != null) {
-      throw ConflictException('A manager with email "$normalizedEmail" is already registered.');
+      throw ConflictException(
+        'A manager with email "$normalizedEmail" is already registered.',
+      );
     }
 
     // 3. Business rule: Prevent duplicate library slug
-    final existingLibrary =
-        await _managerRepository.findLibraryBySlug(session, normalizedSlug);
+    final existingLibrary = await _managerRepository.findLibraryBySlug(
+      session,
+      normalizedSlug,
+    );
     if (existingLibrary != null) {
       throw ConflictException(
         'A library with slug "$normalizedSlug" already exists. Please choose another unique identifier.',
@@ -116,7 +122,8 @@ class AuthService {
           action: 'MANAGER_REGISTERED',
           entityName: 'manager_profiles',
           entityId: created.manager.id,
-          newValuesJson: '{"email":"$normalizedEmail","library":"${request.libraryName}"}',
+          newValuesJson:
+              '{"email":"$normalizedEmail","library":"${request.libraryName}"}',
           ipAddress: '127.0.0.1',
           createdAt: now,
         ),
@@ -164,7 +171,10 @@ class AuthService {
         password: request.password,
       );
     } catch (e) {
-      session.log('Login failed for email $normalizedEmail: $e', level: LogLevel.warning);
+      session.log(
+        'Login failed for email $normalizedEmail: $e',
+        level: LogLevel.warning,
+      );
       throw UnauthorizedException('Invalid email or password.');
     }
 
@@ -175,11 +185,15 @@ class AuthService {
     );
 
     if (manager == null) {
-      throw ForbiddenException('No manager profile is linked with this account.');
+      throw ForbiddenException(
+        'No manager profile is linked with this account.',
+      );
     }
 
     if (!manager.isActive) {
-      throw ForbiddenException('This manager account has been suspended or deactivated.');
+      throw ForbiddenException(
+        'This manager account has been suspended or deactivated.',
+      );
     }
 
     // 4. Retrieve Library Branch
@@ -189,7 +203,9 @@ class AuthService {
     );
 
     if (library == null || !library.isActive) {
-      throw ForbiddenException('The library branch associated with this manager is inactive.');
+      throw ForbiddenException(
+        'The library branch associated with this manager is inactive.',
+      );
     }
 
     final now = DateTime.now().toUtc();
@@ -296,7 +312,8 @@ class AuthService {
 
     return ApiResponse(
       success: true,
-      message: 'If an account exists with this email, a password reset code has been sent.',
+      message:
+          'If an account exists with this email, a password reset code has been sent.',
     );
   }
 
@@ -308,13 +325,14 @@ class AuthService {
     AuthValidator.validateResetPassword(request);
 
     try {
-      final finishToken =
-          await AuthServices.instance.emailIdp.verifyPasswordResetCode(
-        session,
-        passwordResetRequestId:
-            UuidValue.fromString(request.passwordResetRequestId),
-        verificationCode: request.verificationCode.trim(),
-      );
+      final finishToken = await AuthServices.instance.emailIdp
+          .verifyPasswordResetCode(
+            session,
+            passwordResetRequestId: UuidValue.fromString(
+              request.passwordResetRequestId,
+            ),
+            verificationCode: request.verificationCode.trim(),
+          );
 
       await AuthServices.instance.emailIdp.finishPasswordReset(
         session,
@@ -327,8 +345,13 @@ class AuthService {
         message: 'Password has been successfully reset. You can now log in.',
       );
     } catch (e) {
-      session.log('Password reset completion failed: $e', level: LogLevel.warning);
-      throw ValidationException('Invalid or expired password reset verification code.');
+      session.log(
+        'Password reset completion failed: $e',
+        level: LogLevel.warning,
+      );
+      throw ValidationException(
+        'Invalid or expired password reset verification code.',
+      );
     }
   }
 

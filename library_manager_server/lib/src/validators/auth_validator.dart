@@ -25,9 +25,11 @@ class AuthValidator {
     if (request.password.length < 8) {
       errors['password'] = 'Password must be at least 8 characters.';
     } else if (!request.password.contains(RegExp(r'[A-Z]'))) {
-      errors['password'] = 'Password must contain at least one uppercase letter.';
+      errors['password'] =
+          'Password must contain at least one uppercase letter.';
     } else if (!request.password.contains(RegExp(r'[a-z]'))) {
-      errors['password'] = 'Password must contain at least one lowercase letter.';
+      errors['password'] =
+          'Password must contain at least one lowercase letter.';
     } else if (!request.password.contains(RegExp(r'[0-9]'))) {
       errors['password'] = 'Password must contain at least one number.';
     }
@@ -92,7 +94,8 @@ class AuthValidator {
     final errors = <String, String>{};
 
     if (request.passwordResetRequestId.trim().isEmpty) {
-      errors['passwordResetRequestId'] = 'Password reset request ID is required.';
+      errors['passwordResetRequestId'] =
+          'Password reset request ID is required.';
     }
 
     if (request.verificationCode.trim().isEmpty) {

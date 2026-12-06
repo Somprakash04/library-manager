@@ -39,7 +39,8 @@ class SecureStorageService {
     ]);
   }
 
-  Future<({ManagerProfile? manager, Library? branch})> readSessionContext() async {
+  Future<({ManagerProfile? manager, Library? branch})>
+  readSessionContext() async {
     try {
       final results = await Future.wait([
         _storage.read(key: AppConstants.managerProfileStorageKey),

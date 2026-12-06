@@ -20,12 +20,13 @@ final serverpodClientProvider = Provider<Client>((ref) {
 Future<Client> createConfiguredServerpodClient() async {
   final serverUrl = await getServerUrl();
 
-  final client = Client(
-    serverUrl,
-    connectionTimeout: const Duration(seconds: 15),
-  )
-    ..connectivityMonitor = FlutterConnectivityMonitor()
-    ..authSessionManager = FlutterAuthSessionManager();
+  final client =
+      Client(
+          serverUrl,
+          connectionTimeout: const Duration(seconds: 15),
+        )
+        ..connectivityMonitor = FlutterConnectivityMonitor()
+        ..authSessionManager = FlutterAuthSessionManager();
 
   await client.authSessionManager.restore();
   return client;

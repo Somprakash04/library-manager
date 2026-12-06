@@ -11,15 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VERSION: '3.4.13'
+      SERVERPOD_DATABASE_PORT: '9090'
       SERVERPOD_PASSWORD_database: 'KgDiaEasZHbZSIyf8pF8qKYL1A3W_k-P'
       SERVERPOD_PASSWORD_redis: 'RxQ4RmgRlg5r25ew9OtRRSkBQUtKVAk1'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.32.8'
+          flutter-version: '3.44.1'
 
       - name: Start containers
         working-directory: library_manager_server
@@ -35,9 +36,13 @@ jobs:
         working-directory: library_manager_server
         run: serverpod generate
 
-      - name: Run tests
+      - name: Run server tests
         working-directory: library_manager_server
         run: dart test
+
+      - name: Run Flutter tests
+        working-directory: library_manager_flutter
+        run: flutter test
 
       - name: Stop containers
         if: always()

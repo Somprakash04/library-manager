@@ -36,24 +36,28 @@ void _ensureAuthServices() {
         EmailIdpConfig(
           secretHashPepper: _testEmailPepper,
           // No real email sending during tests — just log.
-          sendRegistrationVerificationCode: (
-            session, {
-            required email,
-            required accountRequestId,
-            required verificationCode,
-            required transaction,
-          }) {
-            session.log('[TEST] Registration code for $email: $verificationCode');
-          },
-          sendPasswordResetVerificationCode: (
-            session, {
-            required email,
-            required passwordResetRequestId,
-            required verificationCode,
-            required transaction,
-          }) {
-            session.log('[TEST] Reset code for $email: $verificationCode');
-          },
+          sendRegistrationVerificationCode:
+              (
+                session, {
+                required email,
+                required accountRequestId,
+                required verificationCode,
+                required transaction,
+              }) {
+                session.log(
+                  '[TEST] Registration code for $email: $verificationCode',
+                );
+              },
+          sendPasswordResetVerificationCode:
+              (
+                session, {
+                required email,
+                required passwordResetRequestId,
+                required verificationCode,
+                required transaction,
+              }) {
+                session.log('[TEST] Reset code for $email: $verificationCode');
+              },
         ),
       ],
     );

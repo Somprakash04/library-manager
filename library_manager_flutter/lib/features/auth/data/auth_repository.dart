@@ -22,8 +22,8 @@ class AuthRepository {
   const AuthRepository({
     required Client client,
     required SecureStorageService storageService,
-  })  : _client = client,
-        _storageService = storageService;
+  }) : _client = client,
+       _storageService = storageService;
 
   Future<AuthResponse> login({
     required String email,
@@ -141,8 +141,8 @@ class AuthRepository {
 
   Future<void> _persistAuthenticatedSession(AuthResponse response) async {
     final expiresAt = DateTime.now().toUtc().add(
-          Duration(seconds: response.expiresInSeconds),
-        );
+      Duration(seconds: response.expiresInSeconds),
+    );
 
     await _client.authSessionManager.updateSignedInUser(
       AuthSuccess(

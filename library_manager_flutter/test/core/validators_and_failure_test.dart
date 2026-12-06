@@ -58,7 +58,9 @@ void main() {
 
     test('maps SocketException and TimeoutException cleanly', () {
       expect(
-        AppFailure.fromError(const SocketException('Connection refused')).message,
+        AppFailure.fromError(
+          const SocketException('Connection refused'),
+        ).message,
         contains('Cannot connect'),
       );
       expect(

@@ -34,7 +34,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     ref.read(authNotifierProvider.notifier).clearError();
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    await ref.read(authNotifierProvider.notifier).login(
+    await ref
+        .read(authNotifierProvider.notifier)
+        .login(
           email: _emailController.text,
           password: _passwordController.text,
         );
@@ -78,8 +80,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         const SizedBox(width: 36),
                         Expanded(
                           flex: 5,
-                          child: _buildLoginCard(context, authState.isSubmitting,
-                              authState.errorMessage),
+                          child: _buildLoginCard(
+                            context,
+                            authState.isSubmitting,
+                            authState.errorMessage,
+                          ),
                         ),
                       ],
                     )
@@ -88,8 +93,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       children: [
                         _CompactBrandHeader(colors: colors),
                         const SizedBox(height: 24),
-                        _buildLoginCard(context, authState.isSubmitting,
-                            authState.errorMessage),
+                        _buildLoginCard(
+                          context,
+                          authState.isSubmitting,
+                          authState.errorMessage,
+                        ),
                       ],
                     ),
             ),
@@ -187,8 +195,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                   ),
                   TextButton(
-                    onPressed:
-                        isSubmitting ? null : () => context.go('/register'),
+                    onPressed: isSubmitting
+                        ? null
+                        : () => context.go('/register'),
                     child: const Text('Create Library Account'),
                   ),
                 ],
@@ -291,8 +300,8 @@ class _FeatureHighlight extends StatelessWidget {
           child: Text(
             label,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.white.withValues(alpha: 0.95),
-                ),
+              color: Colors.white.withValues(alpha: 0.95),
+            ),
           ),
         ),
       ],
@@ -325,16 +334,16 @@ class _CompactBrandHeader extends StatelessWidget {
         Text(
           AppConstants.appName,
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+            fontWeight: FontWeight.w800,
+          ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 4),
         Text(
           AppConstants.appTagline,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
-              ),
+            color: colors.onSurfaceVariant,
+          ),
           textAlign: TextAlign.center,
         ),
       ],

@@ -3,7 +3,8 @@ class AppConstants {
   const AppConstants._();
 
   static const String appName = 'Smart Library Manager';
-  static const String appTagline = 'Intelligent Study Hall & Library Operations';
+  static const String appTagline =
+      'Intelligent Study Hall & Library Operations';
 
   /// Secure storage keys for cached manager/branch context.
   static const String managerProfileStorageKey = 'slm_manager_profile';

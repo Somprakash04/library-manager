@@ -198,9 +198,9 @@ class _ForgotPasswordDialogState extends ConsumerState<ForgotPasswordDialog> {
             onPressed: _isLoading
                 ? null
                 : () => setState(() {
-                      _isResetStep = false;
-                      _errorMessage = null;
-                    }),
+                    _isResetStep = false;
+                    _errorMessage = null;
+                  }),
             child: const Text('Back'),
           ),
         TextButton(

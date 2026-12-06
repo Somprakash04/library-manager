@@ -93,8 +93,8 @@ class _SessionBootstrapScreen extends StatelessWidget {
             Text(
               'Verifying session...',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
+                color: colors.onSurfaceVariant,
+              ),
             ),
           ],
         ),

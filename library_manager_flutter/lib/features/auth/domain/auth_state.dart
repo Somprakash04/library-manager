@@ -30,25 +30,25 @@ class AuthState extends Equatable {
   });
 
   const AuthState.checking()
-      : status = AuthStatus.checking,
-        manager = null,
-        branch = null,
-        isSubmitting = false,
-        errorMessage = null;
+    : status = AuthStatus.checking,
+      manager = null,
+      branch = null,
+      isSubmitting = false,
+      errorMessage = null;
 
   const AuthState.unauthenticated({String? error})
-      : status = AuthStatus.unauthenticated,
-        manager = null,
-        branch = null,
-        isSubmitting = false,
-        errorMessage = error;
+    : status = AuthStatus.unauthenticated,
+      manager = null,
+      branch = null,
+      isSubmitting = false,
+      errorMessage = error;
 
   const AuthState.authenticated({
     required ManagerProfile this.manager,
     required Library this.branch,
-  })  : status = AuthStatus.authenticated,
-        isSubmitting = false,
-        errorMessage = null;
+  }) : status = AuthStatus.authenticated,
+       isSubmitting = false,
+       errorMessage = null;
 
   AuthState copyWith({
     AuthStatus? status,
@@ -69,10 +69,10 @@ class AuthState extends Equatable {
 
   @override
   List<Object?> get props => [
-        status,
-        manager,
-        branch,
-        isSubmitting,
-        errorMessage,
-      ];
+    status,
+    manager,
+    branch,
+    isSubmitting,
+    errorMessage,
+  ];
 }

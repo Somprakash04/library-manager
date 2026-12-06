@@ -96,14 +96,14 @@ class _ManagerShellScreenState extends ConsumerState<ManagerShellScreen> {
             Text(
               branch.name,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                fontWeight: FontWeight.w700,
+              ),
             ),
             Text(
               '${branch.city}, ${branch.state} • ${currentDest.label}',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
@@ -200,7 +200,10 @@ class _AuthenticatedOverview extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [colors.primaryContainer, colors.secondaryContainer],
+                    colors: [
+                      colors.primaryContainer,
+                      colors.secondaryContainer,
+                    ],
                   ),
                   borderRadius: BorderRadius.circular(20),
                 ),

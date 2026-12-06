@@ -12,7 +12,9 @@ class AuthGuard {
   static Future<ManagerProfile> requireManager(Session session) async {
     final authInfo = session.authenticated;
     if (authInfo == null) {
-      throw UnauthorizedException('You must be logged in to perform this action.');
+      throw UnauthorizedException(
+        'You must be logged in to perform this action.',
+      );
     }
 
     final userId = UuidValue.fromString(authInfo.userIdentifier);

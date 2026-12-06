@@ -27,7 +27,9 @@ class _FakeAuthRepository implements AuthRepository {
       throw const AppFailure('Invalid email or password.', statusCode: 401);
     }
     final now = DateTime.now().toUtc();
-    final branchId = UuidValue.fromString('11111111-1111-1111-1111-111111111111');
+    final branchId = UuidValue.fromString(
+      '11111111-1111-1111-1111-111111111111',
+    );
     final userId = UuidValue.fromString('22222222-2222-2222-2222-222222222222');
     return AuthResponse(
       accessToken: 'fake-access',
@@ -76,13 +78,13 @@ class _FakeAuthRepository implements AuthRepository {
     required String passwordResetRequestId,
     required String verificationCode,
     required String newPassword,
-  }) =>
-      throw UnimplementedError();
+  }) => throw UnimplementedError();
 }
 
 void main() {
-  testWidgets('LoginScreen validates input and updates AuthState on login',
-      (tester) async {
+  testWidgets('LoginScreen validates input and updates AuthState on login', (
+    tester,
+  ) async {
     final fakeRepo = _FakeAuthRepository();
 
     await tester.pumpWidget(

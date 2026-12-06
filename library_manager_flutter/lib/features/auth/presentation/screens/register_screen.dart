@@ -382,9 +382,9 @@ class _SectionHeader extends StatelessWidget {
         Text(
           title,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: colors.primary,
-              ),
+            fontWeight: FontWeight.w700,
+            color: colors.primary,
+          ),
         ),
       ],
     );

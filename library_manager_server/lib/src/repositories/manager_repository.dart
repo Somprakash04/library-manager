@@ -11,7 +11,8 @@ class ManagerRepository {
   }) async {
     return await ManagerProfile.db.findFirstRow(
       session,
-      where: (t) => t.email.equals(email.trim().toLowerCase()) & t.deletedAt.equals(null),
+      where: (t) =>
+          t.email.equals(email.trim().toLowerCase()) & t.deletedAt.equals(null),
       transaction: transaction,
     );
   }
@@ -63,7 +64,8 @@ class ManagerRepository {
   }) async {
     return await Library.db.findFirstRow(
       session,
-      where: (t) => t.slug.equals(slug.trim().toLowerCase()) & t.deletedAt.equals(null),
+      where: (t) =>
+          t.slug.equals(slug.trim().toLowerCase()) & t.deletedAt.equals(null),
       transaction: transaction,
     );
   }

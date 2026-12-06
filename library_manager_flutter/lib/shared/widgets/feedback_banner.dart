@@ -52,9 +52,9 @@ class FeedbackBanner extends StatelessWidget {
             child: Text(
               message,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: fg,
-                    fontWeight: FontWeight.w500,
-                  ),
+                color: fg,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
           if (onDismiss != null)

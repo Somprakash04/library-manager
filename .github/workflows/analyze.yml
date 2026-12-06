@@ -11,15 +11,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.32.8'
+          flutter-version: '3.44.1'
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Analyze
+      - name: Analyze server
         working-directory: library_manager_server
         run: dart analyze --fatal-infos
+
+      - name: Analyze Flutter app
+        working-directory: library_manager_flutter
+        run: flutter analyze
